@@ -1,0 +1,37 @@
+{
+  "name": "pokedex-estrategica",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Strategic Pokédex & Damage Simulator (Kanto Edition) — a 100% static, offline-first Vue 3 + Tailwind CSS portfolio application.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "format": "prettier --write \"src/**/*.{ts,vue,css}\"",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "pinia": "^2.3.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.10.5",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vitest/coverage-v8": "^4.1.8",
+    "prettier": "^3.4.2",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^4.1.8",
+    "vue-tsc": "^2.2.0"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

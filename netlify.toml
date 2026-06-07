@@ -1,0 +1,10 @@
+[build]
+  command   = "npm run build"
+  publish   = "dist"
+
+# SPA fallback — Vue Router needs every URL to serve index.html so the
+# client-side router can handle the path.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

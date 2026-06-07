@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+/* ===========================================================================
+   Design tokens (Tailwind v4 CSS-first config).
+   Every token below is exposed as a real CSS custom property on :root, so it
+   can be consumed either through utilities (bg-brand-500) or inline styles
+   (var(--color-type-fire)) — the latter powers the dynamic Pokémon type chips.
+   ===========================================================================*/
+@theme {
+  /* Typography */
+  --font-sans: 'Fira Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand (blue) + accent (amber) — the data/highlight pairing */
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+}
+
+/* Canonical Pokémon type palette.
+   Declared as plain custom properties (NOT inside @theme) so Tailwind always
+   emits them. They are consumed via inline `var(--color-type-*)` in TypeBadge,
+   which Tailwind's class scanner cannot see and would otherwise tree-shake. */
+:root {
+  --color-type-normal: #a8a77a;
+  --color-type-fire: #ee8130;
+  --color-type-water: #6390f0;
+  --color-type-electric: #f7d02c;
+  --color-type-grass: #7ac74c;
+  --color-type-ice: #96d9d6;
+  --color-type-fighting: #c22e28;
+  --color-type-poison: #a33ea1;
+  --color-type-ground: #e2bf65;
+  --color-type-flying: #a98ff3;
+  --color-type-psychic: #f95587;
+  --color-type-bug: #a6b91a;
+  --color-type-rock: #b6a136;
+  --color-type-ghost: #735797;
+  --color-type-dragon: #6f35fc;
+  --color-type-dark: #705746;
+  --color-type-steel: #b7b7ce;
+  --color-type-fairy: #d685ad;
+}
+
+/* ===========================================================================
+   Base layer — premium dark canvas
+   ===========================================================================*/
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-dvh bg-slate-950 font-sans text-slate-200 antialiased;
+    /* Subtle dual radial glow for depth without hurting contrast */
+    background-image:
+      radial-gradient(45rem 45rem at 105% -10%, rgba(59, 130, 246, 0.12), transparent 60%),
+      radial-gradient(40rem 40rem at -10% 0%, rgba(168, 85, 247, 0.1), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Accessible, on-brand focus ring for keyboard users */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/70 ring-offset-2 ring-offset-slate-950;
+  }
+
+  /* Thin, themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+  }
+}
+
+/* ===========================================================================
+   Reusable component classes
+   ===========================================================================*/
+@layer components {
+  .nav-link {
+    @apply rounded-lg px-3 py-1.5 text-sm font-medium text-slate-400 transition-colors duration-200 hover:text-slate-100;
+  }
+  .nav-link.router-link-active {
+    @apply bg-white/10 text-white;
+  }
+}
+
+/* ===========================================================================
+   Route transition (honors reduced-motion)
+   ===========================================================================*/
+.fade-enter-active,
+.fade-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: none;
+  }
+}
