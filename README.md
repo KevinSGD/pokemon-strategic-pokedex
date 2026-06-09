@@ -99,6 +99,24 @@ No environment variables, no API keys — it just runs.
 | `npm run typecheck` | Run the TypeScript type-checker.                |
 | `npm run format`    | Format the codebase with Prettier.             |
 
+### Deploy to Netlify
+
+This project is ready for Netlify static hosting.
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+- SPA routing fallback is already configured in `netlify.toml`.
+- Node version is pinned to `20` in `netlify.toml` for consistent builds.
+
+Quick deploy steps:
+
+1. Push this repository to GitHub.
+2. In Netlify, click **Add new site** → **Import an existing project**.
+3. Select your repository and keep the detected build settings.
+4. Deploy.
+
+After the first deploy, every push to your main branch triggers a new production build automatically.
+
 ### 🗺️ Roadmap
 
 - [x] **Phase 1** — Static dataset + schema, Gen-I type matrix, damage formula, interactive search.
